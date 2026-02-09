@@ -15,8 +15,6 @@ public sealed class Roll
     
     public DateTimeOffset? DateRemoved {  get; private set; }
     
-    public bool IsOnWarehouse => DateRemoved == null;
-
     public Roll(Guid id, Length length, Weight weight, DateTimeOffset dateAdded, DateTimeOffset? dateRemoved)
     {
         Id = id;

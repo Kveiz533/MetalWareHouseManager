@@ -1,5 +1,4 @@
-﻿using System.ComponentModel.Design.Serialization;
-using MSM.Application.Contracts.Rolls.Models;
+﻿using MSM.Application.Contracts.Rolls.Models;
 using MSM.Domain.Rolls;
 
 namespace MSM.Application.Mapping;

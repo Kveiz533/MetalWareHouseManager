@@ -7,7 +7,6 @@
     </PropertyGroup>
 
     <ItemGroup>
-      <ProjectReference Include="..\..\Domain\MSM.Domain\MSM.Domain.csproj" />
       <ProjectReference Include="..\MSM.Application.Abstractions\MSM.Application.Abstractions.csproj" />
       <ProjectReference Include="..\MSM.Application.Contracts\MSM.Application.Contracts.csproj" />
     </ItemGroup>

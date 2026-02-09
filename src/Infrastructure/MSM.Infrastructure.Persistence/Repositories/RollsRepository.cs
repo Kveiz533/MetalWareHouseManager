@@ -26,14 +26,11 @@ public sealed class RollsRepository : IRollsRepository
         var entities = await _context.Rolls
             .AsNoTracking()
             .FilterById(rollsFilterQuery.Id)
-            // .FilterByWeight(rollsFilterQuery.MinWeight, rollsFilterQuery.MaxWeight)
-            // .FilterByLength(rollsFilterQuery.MinLength, rollsFilterQuery.MaxLength)
-            // .FilterByDateAdded(rollsFilterQuery.DateAddedFrom, rollsFilterQuery.DateAddedTo)
-            // .FilterByDateRemoved(rollsFilterQuery.DateRemovedFrom, rollsFilterQuery.DateRemovedTo)
+            .FilterByWeight(rollsFilterQuery.MinWeight, rollsFilterQuery.MaxWeight)
+            .FilterByLength(rollsFilterQuery.MinLength, rollsFilterQuery.MaxLength)
+            .FilterByDateAdded(rollsFilterQuery.DateAddedFrom, rollsFilterQuery.DateAddedTo)
+            .FilterByDateRemoved(rollsFilterQuery.DateRemovedFrom, rollsFilterQuery.DateRemovedTo)
             .ToListAsync(cancellationToken);
-    
-        Console.WriteLine(222);
-        Console.WriteLine(entities[0]);
         
         return entities.Select(e => e.ToDomain());
     }
