@@ -1,0 +1,62 @@
+## --- [ .NET / C# ] ---
+# Папки с результатами сборки (самое важное)
+bin/
+obj/
+publish/
+
+# Файлы пользовательских настроек
+*.user
+*.userosscache
+*.sln.docstates
+
+# NuGet пакеты (восстанавливаются автоматически)
+packages/
+*.nupkg
+
+## --- [ IDE: JetBrains Rider ] ---
+# Удаляем папку .idea, чтобы не конфликтовать настройками с другими
+.idea/
+*.sln.iml
+*.idea.iml
+
+## --- [ IDE: Visual Studio ] ---
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+## --- [ Docker ] ---
+# Игнорируем данные базы, если они вдруг монтируются в локальную папку
+.dockerdata/
+
+## --- [ Базы данных и Логи ] ---
+*.log
+*.sqlite
+*.db
+
+## --- [ Конфиденциальные данные ] ---
+# Игнорируем секреты и локальные настройки
+appsettings.Local.json
+*.usersecrets
+.env
+# Если в Docker есть секретные файлы
+*.pfx
+*.certificate
+
+## --- [ Операционные системы ] ---
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Linux
+*~
+.fuse_hidden*
+.directory
+.Trash-*

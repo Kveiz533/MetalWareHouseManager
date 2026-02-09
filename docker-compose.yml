@@ -1,0 +1,30 @@
+services:
+  db:
+    image: postgres:17
+    container_name: msm_db
+    restart: always
+    environment:
+      POSTGRES_DB: MSMDatabase
+      POSTGRES_USER: msm_user
+      POSTGRES_PASSWORD: msm_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: tsa_api
+    depends_on:
+      - db
+    ports:
+      - "5000:8080"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ConnectionStrings__DefaultConnection=Host=db;Port=5432;Database=MSMDatabase;Username=msm_user;Password=msm_password;
+    restart: on-failure
+
+volumes:
+  postgres_data:
